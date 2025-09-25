@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सुदर्शन AI लैब्स - व्हाट्सएप प्लेबुक</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Festive Harmony -->
+    <!-- Application Structure Plan: A tabbed, dashboard-style interface was chosen to provide a non-linear, task-oriented user experience. This structure allows users to immediately access the most critical sections—Templates and Best Practices—without needing to scroll through introductory content. The key interaction is the ability to filter the 40 templates by category (Marketing, Utility) and copy their content with a single click. This architecture directly supports the user's primary goal: to quickly find and use a relevant WhatsApp message for their business needs, making the playbook an actionable tool rather than just a reference document. A language switcher has been added for bilingual support. -->
+    <!-- Visualization & Content Choices: Report Info: Benefits of WhatsApp -> Goal: Inform/Persuade -> Presentation: Four statistic cards with large numbers and Unicode icons (HTML/CSS). Report Info: Festival Growth Strategy -> Goal: Guide -> Presentation: A new, multi-step infographic with icons and descriptive text. Report Info: 40 WhatsApp Templates -> Goal: Organize/Enable -> Presentation: Cards styled like WhatsApp messages -> Interaction: Filter buttons (JS to show/hide cards) and a 'Copy Text' button (JS for clipboard) per card. All text content is now dynamic and updated via a JS language switcher. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF8F0;
+            color: #3d3d3d;
+        }
+        .nav-active {
+            border-bottom: 2px solid #FF6D00;
+            color: #FF6D00;
+            font-weight: 600;
+        }
+        .nav-inactive {
+            color: #5f6368;
+        }
+        .lang-btn-active {
+            background-color: #FF6D00;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .template-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .filter-btn-active {
+            background-color: #FF6D00;
+            color: white;
+        }
+        .hero-bg {
+             background: linear-gradient(135deg, #FFECB3 0%, #F8BBD0 100%);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <header class="text-center mb-10 p-6 md:p-8 rounded-2xl hero-bg relative overflow-hidden">
+             <div class="absolute -top-10 -left-10 w-32 h-32 bg-amber-200 rounded-full opacity-50 animate-float"></div>
+             <div class="absolute -bottom-12 -right-8 w-40 h-40 bg-pink-200 rounded-full opacity-50 animate-float" style="animation-delay: 2s;"></div>
+            <div class="relative z-10">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.ibb.co/L51J1f3/Sudarshan-logo-first-draft.png" alt="Sudarshan AI Labs Logo" class="h-14 w-14 shadow-md">
+                        <span class="font-bold text-xl text-gray-800 hidden sm:block">Sudarshan AI Labs</span>
+                    </div>
+                     <div class="flex border border-gray-300 rounded-full p-1 bg-white/50 backdrop-blur-sm">
+                        <button id="lang-hi" class="lang-btn lang-btn-active text-sm font-semibold px-4 py-1 rounded-full">हिंदी</button>
+                        <button id="lang-en" class="lang-btn text-sm font-semibold px-4 py-1 rounded-full">English</button>
+                    </div>
+                </div>
+
+                <div class="md:grid md:grid-cols-2 md:items-center md:gap-8">
+                    <div class="md:text-left">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full" data-key="tagFestive">🎉 त्योहारी सीजन स्पेशल</span>
+                            <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full" data-key="tagMSME">🚀 MSME के लिए</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-bold text-gray-800" data-key="mainTitle">व्हाट्सएप प्लेबुक</h1>
+                        <p class="text-xl text-gray-600 mt-2" data-key="mainSubtitle">(हिंदी संस्करण)</p>
+                        <p class="text-gray-700 mt-6 max-w-lg" data-key="headerDesc">
+                            यह प्लेबुक भारत के MSMEs को त्योहारी सीजन में व्हाट्सएप की शक्ति का उपयोग करके अपने व्यवसाय को बढ़ाने में मदद करने के लिए आपकी मार्गदर्शिका है। ✨🪔
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 md:mt-0 flex justify-center">
+                         <div class="p-2 bg-white/60 rounded-2xl shadow-xl backdrop-blur-md animate-float">
+                            <img src="https://i.ibb.co/yVz6ZqW/indian-characters.png" alt="Illustration of Indian characters in traditional attire celebrating" class="rounded-xl">
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-200 mb-8 bg-white rounded-full shadow-sm sticky top-2 z-20">
+            <button data-tab="home" class="nav-tab nav-active py-3 px-6 block hover:text-orange-500 focus:outline-none" data-key="navHome">मुख्य पृष्ठ</button>
+            <button data-tab="templates" class="nav-tab nav-inactive py-3 px-6 block hover:text-orange-500 focus:outline-none" data-key="navTemplates">टेम्पलेट्स</button>
+            <button data-tab="best-practices" class="nav-tab nav-inactive py-3 px-6 block hover:text-orange-500 focus:outline-none" data-key="navBestPractices">सर्वोत्तम प्रथाएं</button>
+            <button data-tab="resources" class="nav-tab nav-inactive py-3 px-6 block hover:text-orange-500 focus:outline-none" data-key="navResources">संसाधन</button>
+        </nav>
+
+        <main>
+            <div id="home" class="tab-content active">
+                <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b-2 border-orange-500 pb-2" data-key="introTitle">परिचय: व्हाट्सएप के साथ अपने व्यवसाय को आगे बढ़ाएं</h2>
+                    <p class="text-base md:text-lg text-gray-700 leading-relaxed" data-key="introDesc">
+                        नमस्ते! यह प्लेबुक विशेष रूप से भारत के छोटे और मध्यम व्यवसायों (SMBs) के लिए डिज़ाइन की गई है। हमारा लक्ष्य आपको यह दिखाना है कि आप व्हाट्सएप का उपयोग करके अपने ग्राहकों के साथ बेहतर ढंग से कैसे जुड़ सकते हैं और अपने व्यवसाय को नई ऊंचाइयों पर ले जा सकते हैं। इस गाइड में, आपको त्योहारी सीजन और अन्य अवसरों के लिए तैयार किए गए 40 शक्तिशाली व्हाट्सएप टेम्पलेट्स मिलेंगे जो आपको मार्केटिंग, ग्राहक सेवा और बिक्री बढ़ाने में मदद करेंगे।
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center" data-key="featuresTitle">प्रमुख व्हाट्सएप बिजनेस विशेषताएं</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <img src="https://placehold.co/80x80/D1FAE5/10B981?text=✔️" alt="Green Tick Icon" class="mx-auto rounded-full">
+                            <h3 class="font-semibold text-lg mt-4" data-key="feature1Title">ग्रीन टिक वेरिफिकेशन</h3>
+                            <p class="text-sm text-gray-600 mt-2" data-key="feature1Desc">ग्राहकों के बीच विश्वास और प्रामाणिकता बनाएं।</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <img src="https://placehold.co/80x80/DBEAFE/3B82F6?text=📢" alt="Broadcast Icon" class="mx-auto rounded-full">
+                            <h3 class="font-semibold text-lg mt-4" data-key="feature2Title">बल्क मैसेजिंग</h3>
+                            <p class="text-sm text-gray-600 mt-2" data-key="feature2Desc">एक साथ हजारों ग्राहकों तक प्रचार संदेश पहुंचाएं।</p>
+                        </div>
+                         <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <img src="https://placehold.co/80x80/FEE2E2/EF4444?text=🤖" alt="Chatbot Icon" class="mx-auto rounded-full">
+                            <h3 class="font-semibold text-lg mt-4" data-key="feature3Title">AI चैटबॉट</h3>
+                            <p class="text-sm text-gray-600 mt-2" data-key="feature3Desc">पूछताछ को स्वचालित करें और 24/7 सहायता प्रदान करें।</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center" data-key="whyWhatsAppTitle">व्हाट्सएप बिजनेस क्यों?</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500 flex flex-col items-center">
+                            <img src="https://placehold.co/60x60/E3F2FD/1E88E5?text=👁️" class="rounded-full" alt="Open Rate Icon">
+                            <h3 class="text-xl font-semibold text-gray-800 mt-4" data-key="whyCard1Title">80%+ ओपन रेट</h3>
+                            <p class="text-gray-600 mt-2" data-key="whyCard1Desc">आपके संदेश निश्चित रूप से देखे जाते हैं, जो बेहतर ग्राहक जुड़ाव सुनिश्चित करता है।</p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-500 flex flex-col items-center">
+                            <img src="https://placehold.co/60x60/E8F5E9/388E3C?text=🛒" class="rounded-full" alt="Conversion Icon">
+                            <h3 class="text-xl font-semibold text-gray-800 mt-4" data-key="whyCard2Title">45% तक रूपांतरण</h3>
+                            <p class="text-gray-600 mt-2" data-key="whyCard2Desc">कार्ट रिमाइंडर जैसे संदेशों से बिक्री में đáng kể वृद्धि होती है।</p>
+                        </div>
+                        <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500 flex flex-col items-center">
+                            <img src="https://placehold.co/60x60/FFFDE7/FBC02D?text=⚡" class="rounded-full" alt="Customer Service Icon">
+                            <h3 class="text-xl font-semibold text-gray-800 mt-4" data-key="whyCard3Title">3 गुना तेज़ ग्राहक सेवा</h3>
+                            <p class="text-gray-600 mt-2" data-key="whyCard3Desc">तुरंत समाधान प्रदान करें और ग्राहकों को खुश रखें।</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-500 flex flex-col items-center">
+                             <img src="https://placehold.co/60x60/F3E5F5/8E24AA?text=❤️" class="rounded-full" alt="Customer Relationship Icon">
+                            <h3 class="text-xl font-semibold text-gray-800 mt-4" data-key="whyCard4Title">सीधा ग्राहक संबंध</h3>
+                            <p class="text-gray-600 mt-2" data-key="whyCard4Desc">ग्राहकों के साथ सीधा संबंध बनाएं, विश्वास बढ़ाएं और वफादारी का निर्माण करें।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center" data-key="successTitle">प्रेरणादायक सफलता की कहानियां</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-lg">
+                             <p class="text-gray-700 italic">"दिवाली के दौरान, हमने 'पर्सनलाइज्ड ऑफर' टेम्पलेट का उपयोग किया और हमारी बिक्री में 30% की वृद्धि देखी! ग्राहक हमारे व्यक्तिगत दृष्टिकोण को पसंद करते थे।"</p>
+                             <p class="font-bold text-right mt-4">- प्रिया की साड़ी बुटीक, लखनऊ</p>
+                        </div>
+                         <div class="bg-teal-50 border-l-4 border-teal-500 p-6 rounded-lg">
+                             <p class="text-gray-700 italic">"कार्ट रिमाइंडर टेम्पलेट हमारे लिए एक गेम-चेंजर रहा है। हमने लगभग 40% अधूरे ऑर्डरों को पुनः प्राप्त किया है। यह अविश्वसनीय रूप से प्रभावी है।"</p>
+                             <p class="font-bold text-right mt-4">- शर्मा स्वीट्स एंड स्नैक्स</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center" data-key="infographicTitle">इस त्योहारी सीजन में व्हाट्सएप से अपना व्यवसाय कैसे बढ़ाएं</h2>
+                     <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-xl">1</div>
+                            <div>
+                                <h3 class="text-xl font-semibold" data-key="infoStep1Title">अपनी रणनीति बनाएं</h3>
+                                <p class="text-gray-600" data-key="infoStep1Desc">अपने त्योहारी लक्ष्यों को परिभाषित करें। क्या आप बिक्री बढ़ाना चाहते हैं, नए ग्राहक प्राप्त करना चाहते हैं, या वफादारी बढ़ाना चाहते हैं? अपने ऑफर्स की पहले से योजना बनाएं।</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-xl">2</div>
+                            <div>
+                                <h3 class="text-xl font-semibold" data-key="infoStep2Title">सही टेम्पलेट चुनें</h3>
+                                <p class="text-gray-600" data-key="infoStep2Desc">इस प्लेबुक से अपने लक्ष्य के अनुकूल टेम्पलेट चुनें - चाहे वह अर्ली-बर्ड सेल हो, पर्सनलाइज्ड ऑफर हो, या कार्ट रिमाइंडर हो।</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold text-xl">3</div>
+                            <div>
+                                <h3 class="text-xl font-semibold" data-key="infoStep3Title">संदेशों को निजीकृत करें</h3>
+                                <p class="text-gray-600" data-key="infoStep3Desc">ग्राहक का नाम `{{1}}` और अन्य विवरणों का उपयोग करके अपने संदेशों को व्यक्तिगत बनाएं। इससे जुड़ाव बढ़ता है।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-xl">4</div>
+                            <div>
+                                <h3 class="text-xl font-semibold" data-key="infoStep4Title">सही समय पर भेजें</h3>
+                                <p class="text-gray-600" data-key="infoStep4Desc">अपने संदेश तब भेजें जब आपके ग्राहक सबसे अधिक सक्रिय हों, जैसे कि शाम के समय या त्योहारी खरीदारी की भीड़ से ठीक पहले।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="templates" class="tab-content">
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                     <p class="text-center text-gray-700 mb-4" data-key="templateIntro">अपने व्यवसाय की जरूरत के अनुसार टेम्पलेट खोजने के लिए नीचे दिए गए फ़िल्टर का उपयोग करें। टेक्स्ट कॉपी करने के लिए 'कॉपी' बटन पर क्लिक करें।</p>
+                    <div class="flex justify-center items-center space-x-2 sm:space-x-4">
+                        <button class="filter-btn filter-btn-active px-4 py-2 text-sm sm:text-base rounded-full font-semibold transition" data-filter="all" data-key="filterAll">सभी दिखाएं</button>
+                        <button class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 text-sm sm:text-base rounded-full font-semibold transition hover:bg-gray-300" data-filter="Marketing" data-key="filterMarketing">मार्केटिंग</button>
+                        <button class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 text-sm sm:text-base rounded-full font-semibold transition hover:bg-gray-300" data-filter="Utility" data-key="filterUtility">यूटिलिटी</button>
+                    </div>
+                </div>
+                <div id="template-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </div>
+
+            <div id="best-practices" class="tab-content">
+                 <div class="bg-white rounded-lg shadow-sm p-8">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center" data-key="bestPracticesTitle">सर्वोत्तम प्रथाएं (Best Practices)</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <img src="https://placehold.co/500x300/E8F5E9/388E3C?text=Good+WhatsApp+Usage" class="rounded-lg mb-4" alt="Illustration of good WhatsApp practices">
+                            <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+                                <h3 class="text-xl font-bold text-green-800 mb-4" data-key="dosTitle">✔️ क्या करें (Do's)</h3>
+                                <ul class="space-y-3 text-gray-700 list-disc list-inside">
+                                    <li data-key="do1"><strong>संदेशों को छोटा और स्पष्ट रखें:</strong> सीधे मुद्दे पर आएं और अपने संदेश को समझने में आसान बनाएं।</li>
+                                    <li data-key="do2"><strong>ग्राहक की अनुमति लें:</strong> संदेश भेजने से पहले हमेशा सुनिश्चित करें कि आपके पास ग्राहक की सहमति है।</li>
+                                    <li data-key="do3"><strong>जल्दी जवाब दें:</strong> ग्राहकों के प्रश्नों का शीघ्रता से उत्तर देकर एक अच्छा अनुभव प्रदान करें।</li>
+                                    <li data-key="do4"><strong>निजीकरण करें:</strong> ग्राहक के नाम जैसे वेरिएबल्स का उपयोग करके संदेशों को व्यक्तिगत बनाएं।</li>
+                                    <li data-key="do5"><strong>A/B टेस्टिंग करें:</strong> विभिन्न संदेशों का परीक्षण करके देखें कि कौन सा सबसे अच्छा प्रदर्शन करता है।</li>
+                                    <li data-key="do6"><strong>क्विक रिप्लाई का उपयोग करें:</strong> सामान्य प्रश्नों के उत्तर देने के लिए क्विक रिप्लाई सेट करें।</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <img src="https://placehold.co/500x300/FFEBEE/C62828?text=Bad+WhatsApp+Usage" class="rounded-lg mb-4" alt="Illustration of bad WhatsApp practices">
+                            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500">
+                                <h3 class="text-xl font-bold text-red-800 mb-4" data-key="dontsTitle">❌ क्या न करें (Don'ts)</h3>
+                                <ul class="space-y-3 text-gray-700 list-disc list-inside">
+                                    <li data-key="dont1"><strong>स्पैम न करें:</strong> बहुत ज्यादा संदेश भेजकर ग्राहकों को परेशान न करें।</li>
+                                    <li data-key="dont2"><strong>गलत जानकारी न दें:</strong> अपने उत्पादों या सेवाओं के बारे में हमेशा सच्ची जानकारी प्रदान करें।</li>
+                                    <li data-key="dont3"><strong>ग्राहक की गोपनीयता का उल्लंघन न करें:</strong> ग्राहकों की व्यक्तिगत जानकारी को सुरक्षित और गोपनीय रखें।</li>
+                                    <li data-key="dont4"><strong>व्हाट्सएप नीतियों का उल्लंघन न करें:</strong> प्रतिबंधित सामग्री भेजने से बचें।</li>
+                                    <li data-key="dont5"><strong>बहुत सारे इमोजी का उपयोग न करें:</strong> संदेशों को पेशेवर रखें।</li>
+                                    <li data-key="dont6"><strong>ग्राहक की प्रतिक्रिया को अनदेखा न करें:</strong> हमेशा फीडबैक सुनें और सुधार करें।</li>
+                                </ul>
+                            </div>
+                        </div>
+                     </div>
+                 </div>
+            </div>
+            
+            <div id="resources" class="tab-content">
+                <div class="text-center bg-white rounded-lg shadow-sm p-8">
+                    <img src="https://i.ibb.co/L51J1f3/Sudarshan-logo-first-draft.png" alt="Sudarshan AI Labs Logo" class="mx-auto h-24 w-24 mb-4">
+                    <h2 class="text-2xl font-bold text-gray-800" data-key="resourcesTitle">सहायता और संसाधन</h2>
+                    <p class="text-gray-600 mt-2 mb-6 max-w-2xl mx-auto" data-key="resourcesDesc">क्या आपके कोई प्रश्न हैं या आपको अपने व्हाट्सएप अभियानों के لیے सहायता की आवश्यकता है? हमारी टीम मदद के लिए यहां है।</p>
+                    <div class="space-y-4">
+                        <p class="text-lg font-semibold">NAVA-NETRA NEURAL SUDARSHAN AI LABS PRIVATE LIMITED</p>
+                         <p class="text-lg"><strong><span data-key="websiteLabel">वेबसाइट</span>:</strong> <a href="https://www.sudarshan-ai-labs.com/" target="_blank" class="text-orange-600 hover:underline">sudarshan-ai-labs.com</a></p>
+                        <p class="text-lg"><strong><span data-key="mailLabel">मेल</span>:</strong> <a href="mailto:connect@moshinc.org" class="text-orange-600 hover:underline">connect@moshinc.org</a></p>
+                        <p class="text-lg"><strong><span data-key="whatsappLabel">व्हाट्सएप</span>:</strong> <a href="https://wa.me/message/4ZKRUHZSK2VCL1" target="_blank" class="text-orange-600 hover:underline" data-key="whatsappLinkText">हमसे चैट करें</a></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentLanguage = 'hi';
+
+        const translations = {
+            hi: {
+                tagFestive: "🎉 त्योहारी सीजन स्पेशल",
+                tagMSME: "🚀 MSME के लिए",
+                mainTitle: "व्हाट्सएप प्लेबुक",
+                mainSubtitle: "(हिंदी संस्करण)",
+                headerDesc: "यह प्लेबुक भारत के MSMEs को त्योहारी सीजन में व्हाट्सएप की शक्ति का उपयोग करके अपने व्यवसाय को बढ़ाने में मदद करने के लिए आपकी मार्गदर्शिका है। ✨🪔",
+                navHome: "मुख्य पृष्ठ",
+                navTemplates: "टेम्पलेट्स",
+                navBestPractices: "सर्वोत्तम प्रथाएं",
+                navResources: "संसाधन",
+                introTitle: "परिचय: व्हाट्सएप के साथ अपने व्यवसाय को आगे बढ़ाएं",
+                introDesc: "नमस्ते! यह प्लेबुक विशेष रूप से भारत के छोटे और मध्यम व्यवसायों (SMBs) के लिए डिज़ाइन की गई है। हमारा लक्ष्य आपको यह दिखाना है कि आप व्हाट्सएप का उपयोग करके अपने ग्राहकों के साथ बेहतर ढंग से कैसे जुड़ सकते हैं और अपने व्यवसाय को नई ऊंचाइयों पर ले जा सकते हैं। इस गाइड में, आपको त्योहारी सीजन और अन्य अवसरों के लिए तैयार किए गए 40 शक्तिशाली व्हाट्सएप टेम्पलेट्स मिलेंगे जो आपको मार्केटिंग, ग्राहक सेवा और बिक्री बढ़ाने में मदद करेंगे।",
+                featuresTitle: "प्रमुख व्हाट्सएप बिजनेस विशेषताएं",
+                feature1Title: "ग्रीन टिक वेरिफिकेशन",
+                feature1Desc: "ग्राहकों के बीच विश्वास और प्रामाणिकता बनाएं।",
+                feature2Title: "बल्क मैसेजिंग",
+                feature2Desc: "एक साथ हजारों ग्राहकों तक प्रचार संदेश पहुंचाएं।",
+                feature3Title: "AI चैटबॉट",
+                feature3Desc: "पूछताछ को स्वचालित करें और 24/7 सहायता प्रदान करें।",
+                whyWhatsAppTitle: "व्हाट्सएप बिजनेस क्यों?",
+                whyCard1Title: "80%+ ओपन रेट",
+                whyCard1Desc: "आपके संदेश निश्चित रूप से देखे जाते हैं, जो बेहतर ग्राहक जुड़ाव सुनिश्चित करता है।",
+                whyCard2Title: "45% तक रूपांतरण",
+                whyCard2Desc: "कार्ट रिमाइंडर जैसे संदेशों से बिक्री में đáng kể वृद्धि होती है।",
+                whyCard3Title: "3 गुना तेज़ ग्राहक सेवा",
+                whyCard3Desc: "तुरंत समाधान प्रदान करें और ग्राहकों को खुश रखें।",
+                whyCard4Title: "सीधा ग्राहक संबंध",
+                whyCard4Desc: "ग्राहकों के साथ सीधा संबंध बनाएं, विश्वास बढ़ाएं और वफादारी का निर्माण करें।",
+                successTitle: "प्रेरणादायक सफलता की कहानियां",
+                infographicTitle: "इस त्योहारी सीजन में व्हाट्सएप से अपना व्यवसाय कैसे बढ़ाएं",
+                infoStep1Title: "अपनी रणनीति बनाएं",
+                infoStep1Desc: "अपने त्योहारी लक्ष्यों को परिभाषित करें। क्या आप बिक्री बढ़ाना चाहते हैं, नए ग्राहक प्राप्त करना चाहते हैं, या वफादारी बढ़ाना चाहते हैं? अपने ऑफर्स की पहले से योजना बनाएं।",
+                infoStep2Title: "सही टेम्पलेट चुनें",
+                infoStep2Desc: "इस प्लेबुक से अपने लक्ष्य के अनुकूल टेम्पलेट चुनें - चाहे वह अर्ली-बर्ड सेल हो, पर्सनलाइज्ड ऑफर हो, या कार्ट रिमाइंडर हो।",
+                infoStep3Title: "संदेशों को निजीकृत करें",
+                infoStep3Desc: "ग्राहक का नाम `{{1}}` और अन्य विवरणों का उपयोग करके अपने संदेशों को व्यक्तिगत बनाएं। इससे जुड़ाव बढ़ता है।",
+                infoStep4Title: "सही समय पर भेजें",
+                infoStep4Desc: "अपने संदेश तब भेजें जब आपके ग्राहक सबसे अधिक सक्रिय हों, जैसे कि शाम के समय या त्योहारी खरीदारी की भीड़ से ठीक पहले।",
+                templateIntro: "अपने व्यवसाय की जरूरत के अनुसार टेम्पलेट खोजने के लिए नीचे दिए गए फ़िल्टर का उपयोग करें। टेक्स्ट कॉपी करने के लिए 'कॉपी' बटन पर क्लिक करें।",
+                filterAll: "सभी दिखाएं",
+                filterMarketing: "मार्केटिंग",
+                filterUtility: "यूटिलिटी",
+                bestPracticesTitle: "सर्वोत्तम प्रथाएं (Best Practices)",
+                dosTitle: "✔️ क्या करें (Do's)",
+                do1: "<strong>संदेशों को छोटा और स्पष्ट रखें:</strong> सीधे मुद्दे पर आएं और अपने संदेश को समझने में आसान बनाएं।",
+                do2: "<strong>ग्राहक की अनुमति लें:</strong> संदेश भेजने से पहले हमेशा सुनिश्चित करें कि आपके पास ग्राहक की सहमति है।",
+                do3: "<strong>जल्दी जवाब दें:</strong> ग्राहकों के प्रश्नों का शीघ्रता से उत्तर देकर एक अच्छा अनुभव प्रदान करें।",
+                do4: "<strong>निजीकरण करें:</strong> ग्राहक के नाम जैसे वेरिएबल्स का उपयोग करके संदेशों को व्यक्तिगत बनाएं।",
+                do5: "<strong>A/B टेस्टिंग करें:</strong> विभिन्न संदेशों का परीक्षण करके देखें कि कौन सा सबसे अच्छा प्रदर्शन करता है।",
+                do6: "<strong>क्विक रिप्लाई का उपयोग करें:</strong> सामान्य प्रश्नों के उत्तर देने के लिए क्विक रिप्लाई सेट करें।",
+                dontsTitle: "❌ क्या न करें (Don'ts)",
+                dont1: "<strong>स्पैम न करें:</strong> बहुत ज्यादा संदेश भेजकर ग्राहकों को परेशान न करें।",
+                dont2: "<strong>गलत जानकारी न दें:</strong> अपने उत्पादों या सेवाओं के बारे में हमेशा सच्ची जानकारी प्रदान करें।",
+                dont3: "<strong>ग्राहक की गोपनीयता का उल्लंघन न करें:</strong> ग्राहकों की व्यक्तिगत जानकारी को सुरक्षित और गोपनीय रखें।",
+                dont4: "<strong>व्हाट्सएप नीतियों का उल्लंघन न करें:</strong> प्रतिबंधित सामग्री भेजने से बचें।",
+                dont5: "<strong>बहुत सारे इमोजी का उपयोग न करें:</strong> संदेशों को पेशेवर रखें।",
+                dont6: "<strong>ग्राहक की प्रतिक्रिया को अनदेखा न करें:</strong> हमेशा फीडबैक सुनें और सुधार करें।",
+                resourcesTitle: "सहायता और संसाधन",
+                resourcesDesc: "क्या आपके कोई प्रश्न हैं या आपको अपने व्हाट्सएप अभियानों के لیے सहायता की आवश्यकता है? हमारी टीम मदद के लिए यहां है।",
+                websiteLabel: "वेबसाइट",
+                mailLabel: "मेल",
+                whatsappLabel: "व्हाट्सएप",
+                whatsappLinkText: "हमसे चैट करें",
+                copyBtn: "टेक्स्ट कॉपी करें",
+                copiedBtn: "कॉपी हो गया!",
+            },
+            en: {
+                tagFestive: "🎉 Festive Season Special",
+                tagMSME: "🚀 For MSMEs",
+                mainTitle: "WhatsApp Playbook",
+                mainSubtitle: "(English Edition)",
+                headerDesc: "This playbook is your guide to help MSMEs in India grow their business using the power of WhatsApp during the festive season. ✨🪔",
+                navHome: "Home",
+                navTemplates: "Templates",
+                navBestPractices: "Best Practices",
+                navResources: "Resources",
+                introTitle: "Introduction: Grow Your Business with WhatsApp",
+                introDesc: "Hello! This playbook is specially designed for Small and Medium Businesses (SMBs) in India. Our goal is to show you how you can better connect with your customers using WhatsApp and take your business to new heights. In this guide, you will find 40 powerful WhatsApp templates tailored for the festive season and other occasions, which will help you in marketing, customer service, and increasing sales.",
+                featuresTitle: "Key WhatsApp Business Features",
+                feature1Title: "Green Tick Verification",
+                feature1Desc: "Build trust and authenticity among your customers.",
+                feature2Title: "Bulk Messaging",
+                feature2Desc: "Reach thousands of customers at once with promotional messages.",
+                feature3Title: "AI Chatbots",
+                feature3Desc: "Automate inquiries and provide 24/7 support.",
+                whyWhatsAppTitle: "Why WhatsApp Business?",
+                whyCard1Title: "80%+ Open Rate",
+                whyCard1Desc: "Your messages are almost certain to be seen, ensuring better customer engagement.",
+                whyCard2Title: "Up to 45% Conversion",
+                whyCard2Desc: "Messages like cart reminders lead to a significant increase in sales.",
+                whyCard3Title: "3x Faster Customer Service",
+                whyCard3Desc: "Provide instant solutions and keep your customers happy.",
+                whyCard4Title: "Direct Customer Relationship",
+                whyCard4Desc: "Build a direct connection with customers, increase trust, and create a loyal customer base.",
+                successTitle: "Inspiring Success Stories",
+                infographicTitle: "How to Grow Your Business with WhatsApp This Festive Season",
+                infoStep1Title: "Plan Your Strategy",
+                infoStep1Desc: "Define your festive goals. Do you want to increase sales, acquire new customers, or build loyalty? Plan your offers in advance.",
+                infoStep2Title: "Choose the Right Template",
+                infoStep2Desc: "Select a template from this playbook that fits your goal - be it an early-bird sale, a personalized offer, or a cart reminder.",
+                infoStep3Title: "Personalize Your Messages",
+                infoStep3Desc: "Make your messages personal by using the customer's name `{{1}}` and other details. This increases engagement.",
+                infoStep4Title: "Send at the Right Time",
+                infoStep4Desc: "Send your messages when your customers are most active, such as in the evenings or just before the festive shopping rush.",
+                templateIntro: "Use the filters below to find the perfect template for your business needs. Click the 'Copy' button to copy the text.",
+                filterAll: "Show All",
+                filterMarketing: "Marketing",
+                filterUtility: "Utility",
+                bestPracticesTitle: "Best Practices",
+                dosTitle: "✔️ Do's",
+                do1: "<strong>Keep messages short and clear:</strong> Get straight to the point and make your message easy to understand.",
+                do2: "<strong>Get customer's permission:</strong> Always ensure you have the customer's consent before sending messages.",
+                do3: "<strong>Respond quickly:</strong> Provide a good experience by promptly answering customer queries.",
+                do4: "<strong>Personalize:</strong> Make messages personal by using variables like the customer's name.",
+                do5: "<strong>A/B Test your messages:</strong> Test different messages to see which ones perform best.",
+                do6: "<strong>Use Quick Replies:</strong> Set up quick replies for common questions to save time.",
+                dontsTitle: "❌ Don'ts",
+                dont1: "<strong>Don't spam:</strong> Don't annoy customers by sending too many messages.",
+                dont2: "<strong>Don't give false information:</strong> Always provide truthful information about your products or services.",
+                dont3: "<strong>Don't violate customer privacy:</strong> Keep customers' personal information safe and confidential.",
+                dont4: "<strong>Don't violate WhatsApp policies:</strong> Avoid sending prohibited content.",
+                dont5: "<strong>Don't overuse emojis:</strong> Keep the messages professional and clean.",
+                dont6: "<strong>Don't ignore customer feedback:</strong> Always listen to feedback and improve.",
+                resourcesTitle: "Support and Resources",
+                resourcesDesc: "Do you have any questions or need assistance with your WhatsApp campaigns? Our team is here to help.",
+                websiteLabel: "Website",
+                mailLabel: "Mail",
+                whatsappLabel: "WhatsApp",
+                whatsappLinkText: "Chat with Us",
+                copyBtn: "Copy Text",
+                copiedBtn: "Copied!",
+            }
+        };
+        
+        const templatesData = [
+            { id: 1, category: "Marketing", name: "festive_pre_sale_offer", header: {en:"Image/Video of festive products", hi:"उत्सव उत्पादों की छवि/वीडियो"}, body: {en:"Hello, {{1}}! A grand start to the festive season! Our early-bird sale is now live. Just for you, get up to 20% off on our new collection.", hi:"नमस्ते, {{1}}! फेस्टिव सीज़न की धमाकेदार शुरुआत ! हमारी अर्ली-बर्ड सेल शुरू हो गई है। खास आपके लिए, हमारे नए कलेक्शन पर पाएं 20% तक की छूट।"}, buttons: {en:["Shop Now", "View Offers", "Tell Me More"], hi:["अभी खरीदारी करें", "ऑफर देखें", "मुझे और बताएं"]} },
+            { id: 2, category: "Marketing", name: "product_discovery_new_arrivals", header: {en:"Image of a new product", hi:"एक नए उत्पाद की छवि"}, body: {en:"Hello, {{1}}! Looking for something new for your home? Check out our new collection and choose your favorites.", hi:"हैलो, {{1}}! क्या आप अपने घर के लिए कुछ नया ढूंढ रहे हैं? हमारे नए कलेक्शन को देखें और अपनी पसंद की चीजें चुनें।"}, buttons: {en:["Visit Website"], hi:["वेबसाइट पर जाएं"]} },
+            { id: 3, category: "Utility", name: "cart_abandonment_reminder", body: {en:"Hello, {{1}}! Some great items in your cart are waiting for you. Don't let them go out of stock! Complete your order now and make them yours.", hi:"नमस्ते, {{1}}! आपकी कार्ट में कुछ बेहतरीन आइटम आपका इंतजार कर रहे हैं। कहीं ये स्टॉक से खत्म न हो जाएं! अभी ऑर्डर पूरा करें और उन्हें अपना बनाएं।"}, buttons: {en:["Complete Order"], hi:["ऑर्डर पूरा करें"]} },
+            { id: 4, category: "Marketing", name: "personalized_diwali_offer", header: {en:"Image of Diwali-themed products", hi:"दिवाली-थीम वाले उत्पादों की छवि"}, body: {en:"A special gift for {{1}} this Diwali! We have selected some products based on your past orders. Get an exclusive discount of up to 25% on them!", hi:"इस दिवाली, {{1}} के लिए एक खास तोहफा ! हमने आपके पिछले ऑर्डर के आधार पर कुछ प्रोडक्ट्स चुने हैं। इन पर पाएं 25% तक का एक्सक्लूसिव डिस्काउंट !"}, buttons: {en:["Get Offer"], hi:["ऑफर पाएं"]} },
+            { id: 5, category: "Utility", name: "order_confirmation", body: {en:"Your order {{1}} has been confirmed! It will be shipped to your address soon. Stay tuned for tracking information.", hi:"आपका ऑर्डर {{1}} कन्फर्म हो गया है! यह जल्द ही आपके पते पर भेज दिया जाएगा। ट्रैकिंग जानकारी के लिए हमारे साथ बने रहें।"}, buttons: {en:["Track Order"], hi:["ऑर्डर ट्रैक करें"]} },
+            { id: 6, category: "Utility", name: "shipping_update_message", body: {en:"Hello, {{1}}! Your order {{2}} is on its way and will be delivered today or tomorrow.", hi:"नमस्ते, {{1}}! आपका ऑर्डर {{2}} रास्ते में है और आज या कल तक डिलीवर हो जाएगा।"}, buttons: {en:["Track Delivery"], hi:["डिलीवरी ट्रैक करें"]} },
+            { id: 7, category: "Utility", name: "post_purchase_feedback", body: {en:"Your order {{1}} has been successfully delivered. We hope you liked it. Please help us by giving your feedback.", hi:"आपका ऑर्डर {{1}} सफलतापूर्वक डिलीवर हो गया है। हमें उम्मीद है कि आपको यह पसंद आया होगा। कृपया हमें अपनी प्रतिक्रिया देकर हमारी मदद करें।"}, buttons: {en:["Give Feedback", "File a Complaint"], hi:["प्रतिक्रिया दें", "शिकायत दर्ज करें"]} },
+            { id: 8, category: "Marketing", name: "winter_collection_launch", header: {en:"Image of winter products", hi:"सर्दियों के उत्पादों की छवि"}, body: {en:"The new winter collection has arrived! Enhance your style this season. Get special discounts on our latest products.", hi:"सर्दियों की नई कलेक्शन आ गई है! इस मौसम में अपने स्टाइल को निखारें। हमारे लेटेस्ट प्रोडक्ट्स पर खास छूट पाएं।"}, buttons: {en:["View Collection"], hi:["कलेक्शन देखें"]} },
+            { id: 9, category: "Marketing", name: "festive_greetings_diwali", body: {en:"Happy Diwali! We wish you and your family happiness. May this festive season bring you lots of joy.", hi:"दीपावली की हार्दिक शुभकामनाएँ! हम आपकी और आपके परिवार की खुशी की कामना करते हैं। यह फेस्टिव सीजन आपके लिए ढेर सारी खुशियां लेकर आए।"}, buttons: {} },
+            { id: 10, category: "Marketing", name: "diwali_special_offer", header: {en:"Image/Video of festive products", hi:"उत्सव उत्पादों की छवि/वीडियो"}, body: {en:"Mega savings on Diwali! Get up to 50% off on our electronics. Light up your home and buy something new this Diwali!", hi:"दिवाली पर महाबचत ! हमारे इलेक्ट्रॉनिक्स पर 50% तक की छूट पाएं। अपने घर को रोशन करें और इस दिवाली कुछ नया खरीदें!"}, buttons: {en:["Buy Now"], hi:["अभी खरीदें"]} },
+            { id: 11, category: "Marketing", name: "ganesh_chaturthi_offer", body: {en:"Ganpati Bappa Morya! On the auspicious occasion of Ganesh Chaturthi, get special discounts on religious and puja-related products.", hi:"गणपति बप्पा मोरया ! गणेश चतुर्थी के शुभ अवसर पर, धार्मिक और पूजा से जुड़े प्रोडक्ट्स पर विशेष छूट पाएं।"}, buttons: {en:["Puja Items", "Discounts on Idols"], hi:["पूजा आइटम", "मूर्तियों पर छूट"]} },
+            { id: 12, category: "Marketing", name: "raksha_bandhan_gifting", body: {en:"Raksha Bandhan is coming! Choose the best gift for your brother or sister. Get a 10% discount on our gift hampers.", hi:"रक्षाबंधन आ रहा है! अपने भाई या बहन के लिए सबसे अच्छा गिफ्ट चुनें। हमारे गिफ्ट हैंपर पर 10% की छूट पाएं।"}, buttons: {en:["Buy Gift Hamper"], hi:["गिफ्ट हैम्पर खरीदें"]} },
+            { id: 13, category: "Marketing", name: "customer_win_back_offer", body: {en:"Hello, {{1}}! We haven't seen you in a while. We've brought a special offer to celebrate your return. An exclusive 15% discount for you!", hi:"नमस्ते, {{1}}! आपको बहुत दिनों से नहीं देखा। हम आपकी वापसी की खुशी में एक खास ऑफर लाए हैं। आपके लिए 15% का एक्सक्लूसिव डिस्काउंट !"}, buttons: {en:["Shop Now"], hi:["अभी खरीदारी करें"]} },
+            { id: 14, category: "Marketing", name: "seasonal_product_launch", body: {en:"The season is changing, and so is your style! Check out our new winter collection and be the most stylish this season.", hi:"मौसम बदल रहा है, और आपका स्टाइल भी! हमारे नए विंटर कलेक्शन को देखें और इस मौसम में सबसे स्टाइलिश बनें।"}, buttons: {en:["View Collection"], hi:["कलेक्शन देखें"]} },
+            { id: 15, category: "Marketing", name: "discount_reminder", body: {en:"{{1}}, your 20% discount coupon is expiring on {{2}}. Complete your purchase using it!", hi:"{{1}}, आपका 20% डिस्काउंट कूपन {{2}} को खत्म हो रहा है। इसका उपयोग करके अपनी खरीदारी पूरी करें !"}, buttons: {en:["Shop Now"], hi:["खरीदारी करें"]} },
+            { id: 16, category: "Marketing", name: "new_arrival_alert", body: {en:"New stock has arrived! New products are in our store. First come, first served!", hi:"नया स्टॉक आ गया है! हमारे स्टोर में नए प्रोडक्ट आ गए हैं। पहले आएं, पहले पाएं!"}, buttons: {en:["See Now"], hi:["अभी देखें"]} },
+            { id: 17, category: "Marketing", name: "festive_sale_reminder", body: {en:"The sale is for today only! Don't let this opportunity slip away. Hurry, stock is limited.", hi:"सेल सिर्फ आज के लिए है! यह मौका हाथ से जाने न दें। जल्दी करें, स्टॉक सीमित है।"}, buttons: {en:["View Sale"], hi:["सेल देखें"]} },
+            { id: 18, category: "Utility", name: "customer_service_followup", body: {en:"We have received your complaint {{1}}. Our team will contact you soon. Thank you for your patience.", hi:"आपकी शिकायत {{1}} पर हमें मिली है। हमारी टीम जल्द ही आपसे संपर्क करेगी। धैर्य बनाए रखने के लिए धन्यवाद।"}, buttons: {} },
+            { id: 19, category: "Marketing", name: "diwali_bonus_offer", body: {en:"Another surprise on Diwali! Buy products worth up to ₹{{1}} and get a gift voucher of ₹{{2}}!", hi:"दिवाली पर एक और सरप्राइज ! खरीदें ₹{{1}} तक के प्रोडक्ट्स और पाएं ₹{{2}} का गिफ्ट वाउचर !"}, buttons: {en:["Get Offer", "Tell Me More"], hi:["ऑफर पाएं", "मुझे और बताएं"]} },
+            { id: 20, category: "Marketing", name: "festive_combo_pack", body: {en:"Special combo packs for the festivals! Now you can create a combo of your favorite products and get an additional discount.", hi:"त्योहारों के लिए खास कॉम्बो पैक ! अब आप अपनी पसंद के प्रोडक्ट्स का कॉम्बो बना सकते हैं और पाएं अतिरिक्त छूट।"}, buttons: {en:["Create Combo"], hi:["कॉम्बो बनाएं"]} },
+            { id: 21, category: "Marketing", name: "loyalty_reward_for_customer", body: {en:"Hello, {{1}}! Thank you for staying with us. Here is an exclusive loyalty reward for you. Get an additional 10% off on your next purchase.", hi:"नमस्ते, {{1}}! हमारे साथ बने रहने के लिए धन्यवाद। आपके लिए एक एक्सक्लूसिव लॉयल्टी रिवॉर्ड है। अपनी अगली खरीदारी पर 10% की अतिरिक्त छूट पाएं।"}, buttons: {} },
+            { id: 22, category: "Marketing", name: "pre_festive_survey", body: {en:"We want to improve our offerings for the upcoming festivals. Would you fill out a short survey?", hi:"आने वाले त्योहारों के लिए हम अपनी पेशकश को बेहतर बनाना चाहते हैं। क्या आप एक छोटा सा सर्वे भरेंगे?"}, buttons: {en:["Take Survey"], hi:["सर्वे में भाग लें"]} },
+            { id: 23, category: "Marketing", name: "referral_program", body: {en:"Tell your friends about us and earn! When your friend makes their first purchase, you both will get a discount of ₹100.", hi:"अपने दोस्तों को हमारे बारे में बताएं और कमाएं! जब आपका दोस्त पहली खरीदारी करेगा, तो आप दोनों को ₹100 की छूट मिलेगी।"}, buttons: {en:["Refer and Earn"], hi:["रेफर करें और कमाएं"]} },
+            { id: 24, category: "Marketing", name: "festive_e_catalog", body: {en:"This festive season, check out our new e-catalog. It has special designs and offers for you.", hi:"इस फेस्टिव सीजन, हमारा नया ई-कैटलॉग देखें। इसमें आपके लिए खास डिजाइन और ऑफर हैं।"}, buttons: {en:["Download Catalog"], hi:["कैटलॉग डाउनलोड करें"]} },
+            { id: 25, category: "Marketing", name: "festive_shopping_guide", body: {en:"How to shop for Diwali? Check out our special shopping guide and make your shopping easier.", hi:"दिवाली के लिए खरीदारी कैसे करें? हमारी खास शॉपिंग गाइड देखें और अपनी खरीदारी को आसान बनाएं।"}, buttons: {en:["Download Guide"], hi:["गाइड डाउनलोड करें"]} },
+            { id: 26, category: "Utility", name: "festive_appointment_booking", body: {en:"{{1}}, visit our store at your preferred time. This festive season, avoid the crowd and shop comfortably.", hi:"{{1}}, अपने पसंदीदा समय पर हमारे स्टोर पर आएं। इस फेस्टिव सीजन, भीड़ से बचें और आराम से खरीदारी करें।"}, buttons: {en:["Book Appointment", "Store Location"], hi:["अपॉइंटमेंट बुक करें", "स्टोर लोकेशन"]} },
+            { id: 27, category: "Marketing", name: "new_product_teaser", header: {en:"Image/GIF teaser", hi:"छवि/GIF टीज़र"}, body: {en:"Something big is coming! This Diwali, we are bringing something special for you. Guess what it is?", hi:"कुछ बड़ा आ रहा है! इस दिवाली, हम आपके लिए कुछ खास ला रहे हैं। अंदाजा लगाइए क्या है?"}, buttons: {en:["Tell Me More"], hi:["मुझे और बताएं"]} },
+            { id: 28, category: "Marketing", name: "festive_live_sale", body: {en:"Hello! We are live! Join us and get live discounts on your favorite products.", hi:"नमस्ते ! हम लाइव आ गए हैं! हमारे साथ जुड़ें और अपनी पसंद के प्रोडक्ट्स पर लाइव डिस्काउंट पाएं।"}, buttons: {en:["Watch Live"], hi:["लाइव देखें"]} },
+            { id: 29, category: "Utility", name: "festive_return_policy", body: {en:"Your order {{1}} has been returned to us. Let us know if you would like us to resend it.", hi:"आपका ऑर्डर {{1}} हमारे पास वापस आ गया है। हमें बताएं कि क्या आप इसे फिर से भेजना चाहेंगे।"}, buttons: {en:["Resend", "Apply for Refund"], hi:["फिर से भेजें", "रिफंड के लिए अप्लाई करें"]} },
+            { id: 30, category: "Marketing", name: "ai_recommendation_festive", body: {en:"Hello, {{1}}! Our AI has selected some products for you that you will surely like.", hi:"नमस्ते, {{1}}! हमारी AI ने आपके लिए कुछ प्रोडक्ट्स चुने हैं जो आपको जरूर पसंद आएंगे।"}, buttons: {en:["See Special Recommendations"], hi:["खास रिकमेंडेशन देखें"]} },
+            { id: 31, category: "Marketing", name: "navratri_outfit_sale", body: {en:"Get ready for Dandiya and Garba! Our Navratri collection is here. Complete your look with new designs and colors!", hi:"डांडिया और गरबा की तैयारी! हमारी नवरात्रि कलेक्शन आ गई है। नए डिजाइन और रंगों के साथ अपने लुक को पूरा करें !"}, buttons: {en:["View Collection"], hi:["कलेक्शन देखें"]} },
+            { id: 32, category: "Marketing", name: "navratri_puja_offer", body: {en:"Nine days of Navratri, nine colors of devotion! Get a special discount on all puja materials. Make your worship even more special.", hi:"नवरात्रि के नौ दिन, भक्ति के नौ रंग! पूजा की सभी सामग्री पर पाएं विशेष छूट। अपनी पूजा को और भी खास बनाएं।"}, buttons: {en:["Buy Puja Kit", "Learn More"], hi:["पूजा किट खरीदें", "और जानें"]} },
+            { id: 33, category: "Marketing", name: "navratri_fasting_offer", body: {en:"Special dishes for fasting! Order special fasting delicacies from our menu for Navratri.", hi:"व्रत के लिए खास व्यंजन ! नवरात्रि के लिए हमारे मेन्यू से स्पेशल उपवास के पकवान ऑर्डर करें।"}, buttons: {en:["View Menu"], hi:["मेन्यू देखें"]} },
+            { id: 34, category: "Marketing", name: "dhanteras_greetings_and_offer", header: {en:"Image of gold/silver products", hi:"सोने/चांदी के उत्पादों की छवि"}, body: {en:"Happy Dhanteras! The auspicious time to buy gold, silver, and utensils is here. Check out our special offers this Dhanteras and let wealth shower upon you.", hi:"धनतेरस की हार्दिक शुभकामनाएँ! सोना, चांदी और बर्तन खरीदने का शुभ मुहूर्त आ गया है। इस धनतेरस पर हमारे खास ऑफर देखें और धन की वर्षा करें।"}, buttons: {en:["View Offers"], hi:["ऑफर देखें"]} },
+            { id: 35, category: "Marketing", name: "diwali_personalized_gift", header: {en:"Image of gift box", hi:"उपहार बॉक्स की छवि"}, body: {en:"Give special gifts to your special ones this Diwali. Our AI has prepared a list of gifts for you.", hi:"इस दिवाली अपने खास लोगों को खास तोहफे दें। हमारी AI ने आपके लिए गिफ्ट्स की एक लिस्ट तैयार की है।"}, buttons: {en:["View Gifts"], hi:["गिफ्ट्स देखें"]} },
+            { id: 36, category: "Marketing", name: "diwali_bumper_sale", body: {en:"Bumper sale on Diwali! Get up to 50% off on your purchase and a surprise gift with every purchase.", hi:"दिवाली पर बम्पर सेल! खरीदारी पर पाएं 50% तक की छूट और हर खरीदारी पर एक सरप्राइज गिफ्ट ।"}, buttons: {en:["Participate in Sale"], hi:["सेल में भाग लें"]} },
+            { id: 37, category: "Marketing", name: "post_diwali_clearance", body: {en:"Diwali is over, but the happiness remains! Get huge discounts on our remaining festive stock.", hi:"दिवाली खत्म, पर खुशियां अभी बाकी हैं! हमारे बचे हुए फेस्टिव स्टॉक पर पाएं भारी छूट।"}, buttons: {en:["Shop Now"], hi:["अभी खरीदारी करें"]} },
+            { id: 38, category: "Marketing", name: "chhath_puja_offer", header: {en:"Image of Chhath Puja items", hi:"छठ पूजा की वस्तुओं की छवि"}, body: {en:"Happy Chhath Mahaparv! Get special offers on all essential items for Chhath Puja.", hi:"छठ महापर्व की हार्दिक शुभकामनाएँ! छठ पूजा के लिए आवश्यक सभी सामान पर विशेष ऑफर पाएं।"}, buttons: {en:["View Offers"], hi:["ऑफर देखें"]} },
+            { id: 39, category: "Marketing", name: "personalized_offer_from_history", body: {en:"{{1}}! We noticed you like {{2}}. We have a special offer on it for you this Diwali.", hi:"{{1}}! हमने देखा कि आपको {{2}} पसंद है। इस दिवाली आपके लिए इसपर खास ऑफर है।"}, buttons: {en:["Get Offer", "Later"], hi:["ऑफर पाएं", "बाद में"]} },
+            { id: 40, category: "Marketing", name: "festive_contest_alert", body: {en:"Participate in the festive contest and win! Send a picture of the best Diwali decoration and win a fantastic gift hamper.", hi:"फेस्टिव कॉन्टेस्ट में भाग लें और जीतें! सबसे अच्छे दिवाली डेकोरेशन की तस्वीर भेजें और एक शानदार गिफ्ट हैंपर जीतें।"}, buttons: {en:["Participate", "Terms & Conditions"], hi:["भाग लें", "नियम और शर्तें"]} },
+        ];
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const contents = document.querySelectorAll('.tab-content');
+            const templateContainer = document.getElementById('template-container');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const langHiBtn = document.getElementById('lang-hi');
+            const langEnBtn = document.getElementById('lang-en');
+
+            const setLanguage = (lang) => {
+                currentLanguage = lang;
+                document.documentElement.lang = lang;
+
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang][key]) {
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+
+                if (lang === 'hi') {
+                    langHiBtn.classList.add('lang-btn-active');
+                    langEnBtn.classList.remove('lang-btn-active');
+                    document.title = "सुदर्शन AI लैब्स - व्हाट्सएप प्लेबुक";
+                } else {
+                    langEnBtn.classList.add('lang-btn-active');
+                    langHiBtn.classList.remove('lang-btn-active');
+                    document.title = "Sudarshan AI Labs - WhatsApp Playbook";
+                }
+                
+                const currentFilter = document.querySelector('.filter-btn-active').dataset.filter;
+                renderTemplates(currentFilter);
+            };
+
+            const renderTemplates = (filter = 'all') => {
+                templateContainer.innerHTML = '';
+                const filteredTemplates = filter === 'all' 
+                    ? templatesData 
+                    : templatesData.filter(t => t.category === filter);
+
+                filteredTemplates.forEach(template => {
+                    const card = document.createElement('div');
+                    card.className = 'template-card bg-white rounded-lg shadow-sm p-5 flex flex-col';
+                    
+                    let buttonsHTML = '';
+                    if (template.buttons && template.buttons[currentLanguage] && template.buttons[currentLanguage].length > 0) {
+                        buttonsHTML = `<div class="mt-4 border-t border-gray-200 pt-3 flex flex-wrap gap-2">${template.buttons[currentLanguage].map(btn => `<button class="bg-gray-100 text-blue-700 text-sm font-semibold px-3 py-1 rounded-full">${btn}</button>`).join('')}</div>`;
+                    }
+                    
+                    const categoryColor = template.category === 'Marketing' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800';
+                    const categoryText = translations[currentLanguage][`filter${template.category}`] || template.category;
+                    const titleText = template.name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+                    card.innerHTML = `
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="text-lg font-bold text-gray-800">${titleText}</h4>
+                                <span class="text-xs font-semibold px-2 py-1 rounded-full ${categoryColor}">${categoryText}</span>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="whatsapp-message-container">
+                                    <div class="bg-green-100 p-3 rounded-lg text-gray-800 relative shadow-sm" style="width: fit-content; max-width: 100%;">
+                                        ${template.header && template.header[currentLanguage] ? `<p class="font-semibold text-sm border-b border-green-200 pb-2 mb-2">[${template.header[currentLanguage]}]</p>` : ''}
+                                        <p class="template-body text-base">${template.body[currentLanguage]}</p>
+                                    </div>
+                                </div>
+                                ${buttonsHTML}
+                            </div>
+                        </div>
+                        <button class="copy-btn mt-4 w-full bg-orange-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-600 transition duration-200" data-key="copyBtn">${translations[currentLanguage].copyBtn}</button>
+                    `;
+                    templateContainer.appendChild(card);
+                });
+            };
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => { item.classList.remove('nav-active', 'font-semibold'); item.classList.add('nav-inactive'); });
+                    tab.classList.add('nav-active', 'font-semibold');
+                    tab.classList.remove('nav-inactive');
+                    const target = tab.getAttribute('data-tab');
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => { b.classList.remove('filter-btn-active'); b.classList.remove('bg-gray-200'); b.classList.remove('text-gray-700');});
+                    filterBtns.forEach(b => b.classList.add('bg-gray-200', 'text-gray-700'));
+                    btn.classList.add('filter-btn-active');
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    renderTemplates(btn.dataset.filter);
+                });
+            });
+
+            templateContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy-btn')) {
+                    const card = e.target.closest('.template-card');
+                    const textToCopy = card.querySelector('.template-body').innerText;
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        e.target.textContent = translations[currentLanguage].copiedBtn;
+                        setTimeout(() => {
+                            e.target.textContent = translations[currentLanguage].copyBtn;
+                        }, 2000);
+                    }).catch(err => { console.error('Copy failed', err); });
+                }
+            });
+
+            langHiBtn.addEventListener('click', () => setLanguage('hi'));
+            langEnBtn.addEventListener('click', () => setLanguage('en'));
+            
+            setLanguage('hi');
+        });
+    </script>
+</body>
+</html>
+
